@@ -12,7 +12,7 @@
 			abort();\
 		}\
 	}while(0);
-#define FORI(n) for(int i=0;i<n;i++)
+#define FORI(n) for(size_t i=0;i<n;i++)
 #define LOGVAL(x) printf("%s = %d\n",#x,x)
 
 int compareInt(const void* v1,const void* v2);
@@ -74,9 +74,8 @@ int main(void){
 	}
 	{
 		TEST_SECTION("PUSH ARR");
-		vec(int) v=empty_vec;
-		// LOGVAL(1);
-		// vec_init(&v);
+		vec(int) v;
+		vec_init(&v);
 		vec_append(&v,0);
 		vec_append(&v,2);
 		vec_append(&v,4);
@@ -88,7 +87,7 @@ int main(void){
 		vec_append(&v2,10);
 		vec_append_vec(&v,&v2);
 		FORI(6){
-			ASSERT_TEST(v.data[i]==2*i,"CLEAR");
+			ASSERT_TEST(v.data[i]==(int)(2*i),"CLEAR");
 		}
 	}
 	{
@@ -163,7 +162,7 @@ int main(void){
 		//1,3,5,24,24,34,43
 		int res[]={1,3,5,24,24,34,43};
 		vec_sort(&v,compareInt);
-		int i=0;
+		//int i=0;
 		FORI(v.len)
 			ASSERT_TEST(v.data[i]==res[i],"vec_sort");
 	}

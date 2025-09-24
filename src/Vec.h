@@ -33,7 +33,7 @@
 	size_t len;\
 	T* data;\
 }
-typedef int (*compareFunc)(void*,void*);
+typedef int (*compareFunc)(const void*,const void*);
 
 #define vec_unpack(V) (void**)&(V)->data,&(V)->len,&(V)->cap,vec_elem_size(V)
 

@@ -8,6 +8,7 @@ size_t Vector_Get_NewCap(size_t oldCap){
 
 void Vector_Init_(void** data,size_t* len,size_t* cap,size_t stride){
 	*len=0;
+	*data=NULL;
 	Vector_Resize_(data,len,cap,stride,VEC_INIT_SIZE);
 }
 void Vector_Free_(void** data,size_t* len,size_t* cap,size_t stride){
@@ -16,6 +17,7 @@ void Vector_Free_(void** data,size_t* len,size_t* cap,size_t stride){
 		FREE(*data);
 	*len=0;
 	*cap=0;
+	*data=NULL;
 }
 void Vector_Resize_(void** data,size_t* len,size_t* cap,size_t stride,size_t newCap){
 	(void)len;
